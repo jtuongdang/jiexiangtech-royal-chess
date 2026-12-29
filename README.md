@@ -169,4 +169,4 @@ jiexiangtech-royal-chess/
 
 ## License
 
-© 2026 JIEXIANGTECH (杰祥科技). All rights reserved. The source is visible here, but no license to reuse the code, artwork or branding is granted. See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY.md).
+© 2026 JIEXIANGTECH (杰祥科技). All rights reserved. You may view the source and play the official releases for personal, non-commercial use. Reusing the code, artwork or branding needs written permission. See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY.md).

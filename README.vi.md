@@ -169,4 +169,4 @@ jiexiangtech-royal-chess/
 
 ## Giấy phép
 
-© 2026 JIEXIANGTECH (杰祥科技). Giữ mọi quyền. Mã nguồn được xem công khai, nhưng không cấp phép dùng lại mã, hình ảnh hay thương hiệu. Xem [LICENSE](LICENSE) và [giấy phép bên thứ ba](THIRD_PARTY.md).
+© 2026 JIEXIANGTECH (杰祥科技). Giữ mọi quyền. Bạn được xem mã nguồn và chơi các bản phát hành chính thức cho mục đích cá nhân, phi thương mại. Muốn dùng lại mã, hình ảnh hay thương hiệu cần có văn bản đồng ý. Xem [LICENSE](LICENSE) và [giấy phép bên thứ ba](THIRD_PARTY.md).
