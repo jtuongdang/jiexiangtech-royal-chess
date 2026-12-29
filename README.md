@@ -1,120 +1,172 @@
-<p align="center">
-  <img alt="JIEXIANGTECH · 杰祥科技" width="132" src="chess-desktop/src/main/resources/assets/branding/company-logo.png">
-  <br>
-  <img alt="ChessMaster – Royal Edition" width="390" src="chess-desktop/src/main/resources/assets/branding/game-logo.png">
-</p>
+English | [Tiếng Việt](README.vi.md)
 
-# ChessMaster – Royal Edition
+[Architecture](docs/ARCHITECTURE.md) · [Game rules](docs/GAME_RULES.md) · [Online setup](docs/ONLINE_DEPLOYMENT.md) · [Test report](docs/TEST_REPORT.md) · [Implementation status](docs/IMPLEMENTATION_STATUS.md)
 
-ChessMaster is a desktop chess game developed by **JIEXIANGTECH (杰祥科技)**.
-Play on a marble board with the supplied Royal Luxury pieces, switch between English and Vietnamese,
-and keep games, preferences and puzzle progress in a local SQLite database.
+# ChessMaster Royal Edition
 
-![Official ChessMaster Royal Edition banner](chess-desktop/src/main/resources/assets/backgrounds/splash-background.png)
+> **A chess set worth sitting down at.** Marble boards, four AI levels and full game replay, on macOS, Windows and Linux.
 
-## Play
+[![Release](https://img.shields.io/github/v/release/jtuongdang/jiexiangtech-royal-chess)](https://github.com/jtuongdang/jiexiangtech-royal-chess/releases/latest)
+[![CI](https://img.shields.io/github/actions/workflow/status/jtuongdang/jiexiangtech-royal-chess/ci.yml?label=CI)](https://github.com/jtuongdang/jiexiangtech-royal-chess/actions)
+![Java 17](https://img.shields.io/badge/Java-17-e76f00)
+![Swing](https://img.shields.io/badge/UI-Swing%20%2B%20Java2D-5382a1)
+![AI levels: 4](https://img.shields.io/badge/AI%20levels-4-gold)
+![License: all rights reserved](https://img.shields.io/badge/License-All%20rights%20reserved-lightgrey)
 
-- **Play online** opens the invite-only 1v1 beta when a server is configured. The [online deployment guide](docs/ONLINE_DEPLOYMENT.md) covers local testing, MongoDB Atlas and Render.
+![A live match in the Royal Arena view](docs/screenshots/royal-focus-actual.png)
 
-- Play with two people on one computer or face four AI levels. Choose sides, a time control and increment.
-- Move by clicking or dragging. The board shows legal destinations, the last move and check. Choose a piece when promoting.
-- Switch between Classic 2D and the Royal Arena perspective during a match. Choose one of six portraits or the Royal emblem in Settings.
-- Sign in to a local profile or play as a guest. Live games can save after each move and resume with the clocks paused while the app is closed.
-- Search and replay game history, analyze a position, and import or export a single PGN game.
-- Solve four verified mate-in-one puzzles. Earn points on the first unassisted solve of each puzzle and unlock Royal Slate after three.
-- View local rankings, match statistics and achievements. Hint and undo use marks a match as assisted and keeps it out of the rating calculation.
+---
 
-## Screenshots
+## Overview
 
-These captures come from the macOS Swing application in both **Classic 2D** and **Royal Focus 2.5D** modes.
+ChessMaster is a desktop chess game built with Java. Play the computer, play a friend on the same machine, or meet one online by invite code. Your games stay in a local database, so you can close the app in the middle of a match and pick it up later with the clocks where you left them.
 
-| Sign-in | Dashboard |
+```
+New game → choose a side, a time control and an AI level
+  → Every move is checked by the rules engine and saved
+  → Close the app: the clocks pause
+  → Come back: resume, replay, analyse or export as PGN
+```
+
+---
+
+## Showcase
+
+| Home | Classic 2D board |
+| :---: | :---: |
+| ![Dashboard with quick play and recent games](docs/screenshots/dashboard.png) | ![Live match on the Classic 2D board](docs/screenshots/gameplay.png) |
+| **Game history** | **Puzzles** |
+| ![Searchable game history](docs/screenshots/history.png) | ![Mate-in-one puzzles](docs/screenshots/puzzles.png) |
+
+---
+
+## Features
+
+- **Two views**: a classic flat board and the Royal Arena perspective; switch during a match
+- **Four AI levels**, with optional Stockfish for expert play and analysis
+- **Save and resume** after each move
+- **History and replay**, position analysis, and PGN import and export
+- **Online beta**: private 1v1 rooms with a 12-character invite code
+- **Fair ratings**: games where you used a hint or undo do not count
+- **Four mate-in-one puzzles**, local rankings and achievements
+- **English and Vietnamese**
+
+### AI levels
+
+| Level | How it plays |
 | --- | --- |
-| ![ChessMaster sign-in](docs/screenshots/login.png) | ![ChessMaster dashboard](docs/screenshots/dashboard.png) |
+| Easy | Random legal moves |
+| Medium | Minimax search |
+| Hard | Minimax with alpha-beta pruning |
+| Expert | Deeper, timed search that follows captures; uses Stockfish if you have it |
 
-| Classic 2D Gameplay | Royal Focus 2.5D Gameplay |
-| --- | --- |
-| ![Live match on the Classic 2D Royal Luxury board](docs/screenshots/gameplay.png) | ![Live match on the Royal Focus 2.5D board](docs/screenshots/royal-focus-actual.png) |
+---
 
-[Avatar picker](docs/screenshots/royal-arena-avatars.png) · [Arena design and live comparison](docs/screenshots/royal-focus-comparison.png)
+## Installation
 
-## Download & install
+Download the [latest release](https://github.com/jtuongdang/jiexiangtech-royal-chess/releases/latest). Java is included, except in the portable JAR.
 
-The [latest GitHub release](https://github.com/jtuongdang/jiexiangtech-royal-chess/releases/latest) contains native applications with a bundled Java runtime and a portable JAR for Java 17+.
+| Platform | File | Start |
+|---|---|---|
+| macOS, Apple silicon | [DMG](https://github.com/jtuongdang/jiexiangtech-royal-chess/releases/latest/download/royal-chess-macos-arm64.dmg) or [ZIP](https://github.com/jtuongdang/jiexiangtech-royal-chess/releases/latest/download/royal-chess-macos-arm64.zip) | Move `ChessMaster Royal.app` to Applications |
+| Windows x64 | [ZIP](https://github.com/jtuongdang/jiexiangtech-royal-chess/releases/latest/download/royal-chess-windows-x64.zip) | Extract, then run `ChessMasterRoyal.exe` |
+| Linux x86_64 | [Archive](https://github.com/jtuongdang/jiexiangtech-royal-chess/releases/latest/download/royal-chess-linux-x86_64.tar.gz) | Extract, then run `ChessMasterRoyal/bin/ChessMasterRoyal` |
+| Any system with Java 17+ | Portable JAR on the release page | `java -jar royal-chess-1.3.0-all.jar` |
 
-- **macOS (Apple Silicon)** opens from the [DMG installer](https://github.com/jtuongdang/jiexiangtech-royal-chess/releases/latest/download/royal-chess-macos-arm64.dmg) or the [macOS ZIP](https://github.com/jtuongdang/jiexiangtech-royal-chess/releases/latest/download/royal-chess-macos-arm64.zip). Move `ChessMaster Royal.app` into Applications.
-- **Windows (x64)** uses the [Windows ZIP](https://github.com/jtuongdang/jiexiangtech-royal-chess/releases/latest/download/royal-chess-windows-x64.zip). Extract the folder and start `ChessMasterRoyal.exe`.
-- **Linux (x86_64)** uses the [Linux archive](https://github.com/jtuongdang/jiexiangtech-royal-chess/releases/latest/download/royal-chess-linux-x86_64.tar.gz). Extract it and start `ChessMasterRoyal/bin/ChessMasterRoyal`.
+The macOS app is not notarized by Apple, so macOS may block it the first time you open it.
 
-From a checkout at the repository root:
+### Add Stockfish (optional)
+
+Install [Stockfish](https://github.com/official-stockfish/Stockfish) and make sure `stockfish` is on your `PATH`, or point to it:
 
 ```sh
+export CHESSMASTER_STOCKFISH=/path/to/stockfish
+```
+
+Without it, the built-in engine is used.
+
+---
+
+## Build from source
+
+You need JDK 17 and Maven.
+
+```sh
+git clone https://github.com/jtuongdang/jiexiangtech-royal-chess.git
+cd jiexiangtech-royal-chess
 mvn clean verify
 scripts/run.sh
 ```
 
-On macOS, [build.sh](scripts/build.sh) and [run.sh](scripts/run.sh) select the installed Java 17 JDK when `JAVA_HOME` is unset. On Windows, run `scripts\run.bat` after Maven succeeds. Build native images with the bundled runtime on the host operating system:
+On Windows, run `scripts\run.bat` after Maven finishes.
 
-| Host | Command |
+Build a native app on the system you are targeting:
+
+| System | Command |
 | --- | --- |
-| macOS | `scripts/package-macos.sh dist/macos-arm64 app-image` |
+| macOS app | `scripts/package-macos.sh dist/macos-arm64 app-image` |
 | macOS DMG | `scripts/package-macos.sh dist/macos-arm64 dmg` |
-| Windows PowerShell | `./scripts/package-desktop.ps1 -Destination dist/windows` |
+| Windows (PowerShell) | `./scripts/package-desktop.ps1 -Destination dist/windows` |
 | Linux | `scripts/package-linux.sh dist/linux app-image` |
 
-The Windows packaging script accepts `-Type msi` on a host with the JDK’s required installer tooling. The Linux script also accepts `deb` or `rpm` on a host with the corresponding package tools. Local macOS images are developer builds without Apple notarization.
+---
 
-In IntelliJ IDEA, open the root `pom.xml` as a Maven project, select JDK 17, let IntelliJ import the Maven modules, then run `com.jiexiangtech.chess.desktop.Main` with the `chess-desktop` module classpath.
+## Testing
 
-## Technology and architecture
+`mvn clean verify` runs the test suite. Version 1.3.0 passed all 39 tests, including the MongoDB tests, and CI runs on macOS, Windows and Linux.
 
-Java 17, Swing, Java2D and FlatLaf provide the desktop interface. Maven coordinates the desktop and online server modules. SQLite JDBC handles local storage, SLF4J and Logback provide logging, and JUnit 5 with Mockito covers unit and integration behavior. Maven coordinates are `com.jiexiangtech:royal-chess`, and Java packages start with `com.jiexiangtech.chess`.
+The rules engine is also checked by counting every position reachable from the starting board:
+
+| Depth | Positions |
+| ---: | ---: |
+| 1 | 20 |
+| 2 | 400 |
+| 3 | 8,902 |
+| 4 | 197,281 |
+
+---
+
+## Architecture
 
 ```mermaid
 flowchart LR
-    Desktop["chess-desktop · Swing views and controllers"] --> Application["chess-application · sessions and ports"]
-    Desktop --> Infrastructure["chess-infrastructure · JDBC and AI adapters"]
+    Desktop["Desktop app"] --> Application["Game sessions"]
+    Desktop --> Infrastructure["Storage and AI"]
     Infrastructure --> Application
-    Application --> Domain["chess-domain · rules, notation and clocks"]
-    Infrastructure --> SQLite[("Local SQLite")]
-    Infrastructure -. optional UCI .-> Stockfish["User-installed Stockfish"]
+    Application --> Domain["Chess rules"]
+    Infrastructure --> SQLite[("SQLite")]
+    Infrastructure -. optional .-> Stockfish["Stockfish"]
+    Desktop -. online .-> Server["Room server"]
+    Server --> Domain
+    Server --> Mongo[("MongoDB")]
 ```
 
-```text
-.
-├── pom.xml               Maven reactor
-├── chess-domain          Rules, position, game, clock, notation and perft
-├── chess-application     Accounts, game sessions, puzzles and ports
-├── chess-infrastructure  SQLite migrations, hashing and AI implementations
-├── chess-desktop         Swing UI, branding, localization and runtime assets
-├── chess-online-protocol Online room, command and snapshot DTOs
-├── chess-server          Online rooms, clocks, WebSocket and MongoDB
-├── scripts               Build, launch, package and asset preparation
-├── docs                  Requirements, architecture, schema and verification
-└── .github/workflows     CI and verified desktop releases
+## File structure
+
+```
+jiexiangtech-royal-chess/
+├── chess-domain/            # Rules, positions, notation and clocks
+├── chess-application/       # Accounts, sessions and puzzles
+├── chess-infrastructure/    # SQLite storage and AI engines
+├── chess-desktop/           # Swing interface and artwork
+├── chess-online-protocol/   # Messages shared by app and server
+├── chess-server/            # Online rooms, WebSocket and MongoDB
+├── scripts/                 # Build, run and package
+└── docs/                    # Architecture, rules, tests and design
 ```
 
-[Architecture](docs/ARCHITECTURE.md) · [Database design](docs/DATABASE.md) · [Game rules](docs/GAME_RULES.md) · [Design system](docs/DESIGN_SYSTEM.md) · [Asset manifest](docs/ASSET_MANIFEST.md)
+---
 
-## Chess engines
+## Troubleshooting
 
-Easy chooses a random legal move. Medium runs minimax. Hard adds alpha-beta pruning. Expert adds iterative deepening, capture extensions and a longer search budget. Evaluation considers material, piece-square tables, mobility, center control, king safety, pawn structure and undefended pieces. Analysis displays a measured engine score from White’s perspective and search depth.
+| Symptom | Cause | Fix |
+|---------|-------|-----|
+| Online play takes about a minute to connect | The free server was asleep | Wait and try again |
+| You cannot create an online room | Creating a room needs an organizer key | Ask the organizer for a room code and join instead |
+| `run.sh` asks you to build first | There is no JAR yet | Run `mvn clean verify` |
 
-Expert and replay analysis can use a separately installed Stockfish executable over UCI. Add `stockfish` to `PATH` or set `CHESSMASTER_STOCKFISH` to its executable path before launching. The application uses its built-in engine when the configured executable is absent or cannot produce a valid result within its budget. The proprietary app and the optional GPL engine are distributed independently. [Stockfish project](https://github.com/official-stockfish/Stockfish) · [Third-party notices](THIRD_PARTY.md)
+**Known limit:** some rare dead positions are not recognised as draws. See [Implementation status](docs/IMPLEMENTATION_STATUS.md).
 
-## Verification and roadmap
+## License
 
-`mvn clean verify` runs domain, session, repository and rendering tests. The initial-position perft suite verifies **20**, **400**, **8,902** and **197,281** nodes. CI repeats verification on macOS, Linux and Windows, uploads test reports and smoke-tests the portable JAR. Native packaging runs in the version-tag workflow after the test matrix passes.
-
-```sh
-CHESSMASTER_DATA_DIR="$(mktemp -d)" java -Djava.awt.headless=true \
-  -jar chess-desktop/target/royal-chess-1.1.0-all.jar --smoke
-```
-
-See [Test report](docs/TEST_REPORT.md) for observed results and [Implementation status](docs/IMPLEMENTATION_STATUS.md) for remaining work. The main rules gap concerns uncommon dead positions beyond the verified material and sealed-pawn cases.
-
-## Developer and license
-
-**JIEXIANGTECH (杰祥科技)** · © 2026 JIEXIANGTECH. All rights reserved.
-
-[Project license](LICENSE) · [Third-party licenses](THIRD_PARTY.md) · [Private GitHub repository](https://github.com/jtuongdang/jiexiangtech-royal-chess)
+© 2026 JIEXIANGTECH (杰祥科技). All rights reserved. The source is visible here, but no license to reuse the code, artwork or branding is granted. See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY.md).
